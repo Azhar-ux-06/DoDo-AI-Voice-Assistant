@@ -6,8 +6,12 @@ import requests
 import time
 import threading
 import queue
+import os
+from dotenv import load_dotenv
 import musicLibrary  # <-- your local music links file
- 
+
+
+load_dotenv()
  
 # ---------------- Speech Engine (handles all speaking) ---------------- #
 class SpeechEngine:
@@ -175,6 +179,6 @@ class Assistant:
  
 # ---------------- Entry Point ---------------- #
 if __name__ == "__main__":
-    NEWS_API_KEY = "<YOUR_NEWS_API_KEY>"
+    NEWS_API_KEY = os.getenv("NEWS_API_KEY")
     dodo = Assistant(NEWS_API_KEY)
     dodo.run()
