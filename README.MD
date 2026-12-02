@@ -54,7 +54,7 @@ The assistant is built with a class-based design, each class handling one respon
    pip install -r requirements.txt
    ```
 
-3. Get a free API key from [NewsAPI](https://newsapi.org) and set it as an environment variable, or add it to a `.env` file:
+3.  Free API key from [NewsAPI](https://newsapi.org) and set it as an environment variable, or add it to a `.env` file:
    ```
    NEWS_API_KEY=your_api_key_here
    ```
