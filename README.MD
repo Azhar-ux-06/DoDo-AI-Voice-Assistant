@@ -1,87 +1,72 @@
 # DoDo - AI Voice Assistant
 
-DoDo is a Python-based voice assistant that listens for a wake word and responds to voice commands like opening websites, playing music, and reading out the latest news headlines.
+DoDo is a Python voice assistant. Say "Dodo", give a command, and it opens websites, plays songs or reads the news. It replies by voice and shows a small popup on screen.
 
 ## Features
 
-- **Wake word activation** - stays idle until it hears "Dodo"
-- **Website launcher** - opens Google, YouTube, Facebook, LinkedIn on command
-- **Music player** - plays songs from a local music library by voice
-- **News reader** - fetches and speaks the latest headlines using NewsAPI
-- **Threaded speech engine** - speaks without blocking the listener, so it stays responsive
+- Wakes up only when you say "Dodo"
+- Opens Google, YouTube, Facebook and LinkedIn
+- Plays songs from a music library, or searches them on YouTube
+- Reads the latest news using NewsAPI
+- Shows every reply in a popup on screen
+- Understands one-line commands like "Dodo, play Skyfall"
+- Ignores its own voice, so commands don't repeat
 
 ## Tech Stack
 
-- Python 3
-- `speech_recognition` - converts voice to text
-- `pyttsx3` - converts text to speech
-- `requests` - fetches news headlines from an API
-- `threading` / `queue` - runs speech output on a background thread
+Python, SpeechRecognition, pyttsx3 / Windows voice, Tkinter, Requests, Threading
 
-## Project Structure
+## How it's built
 
-```
-DoDo-AI-Voice-Assistant/
-├── main.py            # Core assistant logic (all classes)
-├── musicLibrary.py     # Song name to URL mapping
-├── requirements.txt   # Python dependencies
-└── README.md
-```
+Each class does one job:
 
-## Architecture
-
-The assistant is built with a class-based design, each class handling one responsibility:
-
-| Class | Responsibility |
+| Class | Job |
 |---|---|
-| `SpeechEngine` | Converts text to speech on a background thread |
-| `Listener` | Captures and recognizes voice input from the microphone |
-| `NewsService` | Fetches top headlines from NewsAPI |
-| `MusicPlayer` | Looks up and plays songs from the music library |
-| `CommandProcessor` | Decides what action to take based on the recognized command |
-| `Assistant` | Main orchestrator that ties everything together and runs the loop |
+| `Popup` | Shows replies on screen |
+| `SpeechEngine` | Speaks in the background |
+| `Listener` | Listens and converts voice to text |
+| `NewsService` | Gets news headlines |
+| `MusicPlayer` | Finds and plays songs |
+| `CommandProcessor` | Decides what to do |
+| `Assistant` | Runs everything together |
+
+## A problem I fixed
+
+DoDo sometimes opened a website twice, or kept saying "I didn't understand" while music was playing. It was hearing its own voice and the song, and treating them as new commands.
+
+I fixed it by making DoDo finish speaking before it listens, ignore its own voice, and go back to sleep after one command. Then I tested it with music, background noise and back-to-back commands.
 
 ## Setup
 
-1. Clone the repo
-   ```
-   git clone https://github.com/Azhar-ux-06/DoDo-AI-Voice-Assistant.git
-   cd DoDo-AI-Voice-Assistant
-   ```
+```
+git clone https://github.com/Azhar-ux-06/DoDo-AI-Voice-Assistant.git
+cd DoDo-AI-Voice-Assistant
+pip install -r requirements.txt
+```
 
-2. Install dependencies
-   ```
-   pip install -r requirements.txt
-   ```
+Add your free [NewsAPI](https://newsapi.org/) key to a `.env` file:
+```
+NEWS_API_KEY=your_api_key_here
+```
 
-3.  Free API key from [NewsAPI](https://newsapi.org) and set it as an environment variable, or add it to a `.env` file:
-   ```
-   NEWS_API_KEY=your_api_key_here
-   ```
+Run it:
+```
+python main.py
+```
 
-4. Run the assistant
-   ```
-   python main.py
-   ```
+## Try saying
 
-## Usage
+- "Dodo, open YouTube"
+- "Dodo, play Skyfall"
+- "Dodo, news"
+- "stop"
 
-Say **"Dodo"** to wake the assistant, then try commands like:
+## Future Plans
 
-- "open google"
-- "open youtube"
-- "play <song name>"
-- "news"
-- "stop" (to end the session)
-
-## Future Improvements
-
-- Add weather updates
-- Add time and date responses
-- Move wake word and command list to a config file
-- Add a simple GUI
+- Weather updates
+- Time and date
+- Add songs by voice
 
 ## Author
 
-Built by Azhar Sheikh
-[LinkedIn](https://linkedin.com/in/azhar-sheikh-a5a0bb2b5) · [GitHub](https://github.com/Azhar-ux-06)
+Azhar Sheikh · [LinkedIn](https://linkedin.com/in/azhar-sheikh-a5a0bb2b5) · [GitHub](https://github.com/Azhar-ux-06)
